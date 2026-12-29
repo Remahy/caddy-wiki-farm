@@ -1,7 +1,5 @@
 # caddy-wiki-farm
 
-Only one program can use ports 80 and 443. This is that program for the server: it gets the certificates and passes visitors on to the sites. It doesn't matter what the sites are made with.
-
 ## Deploying
 
 ```sh
