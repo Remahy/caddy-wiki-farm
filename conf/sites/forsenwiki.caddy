@@ -1,0 +1,16 @@
+www.forsen.wiki {
+	redir https://forsen.wiki{uri}
+}
+
+forsen.wiki {
+	import log forsenwiki
+
+	# Comes from KappaWiki's server, which doesn't send an Origin. SvelteKit refuses forms without one.
+	request_header /backchannel-logout Origin https://{host}
+
+	reverse_proxy forsenwiki-sveltekit
+}
+
+stats.forsen.wiki {
+	reverse_proxy forsenwiki-goatcounter:8080
+}

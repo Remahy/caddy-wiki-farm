@@ -1,0 +1,26 @@
+name: caddy
+
+services:
+  caddy:
+    build: .
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    networks:
+      - caddy
+    volumes:
+      - ./conf:/etc/caddy:ro
+      - ./logs:/var/log
+      - data:/data
+      - config:/config
+
+networks:
+  # The sites join this network, so that Caddy can reach them.
+  caddy:
+    name: caddy
+
+volumes:
+  data:
+  config:

@@ -1,0 +1,22 @@
+{
+	servers {
+		trusted_proxies cloudflare
+		trusted_proxies_strict
+		client_ip_headers X-Forwarded-For X-Real-IP
+	}
+}
+
+# Writes logs/<name>.caddylog.
+(log) {
+	log {
+		output file /var/log/{args[0]}.caddylog {
+			# The programs that read it run as other users.
+			mode 644
+			roll_keep_for 1d
+			roll_size 10MiB
+		}
+		format json
+	}
+}
+
+import sites/*.caddy
