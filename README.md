@@ -6,7 +6,7 @@
 docker compose up -d --build
 ```
 
-Do this before starting the sites, because it creates the network they join. To update, run `git pull` and the same command.
+Do this before starting the sites, because it creates the network they join. To update, run `git pull`, the same command, and `./reload`.
 
 ## Adding a site
 
@@ -39,10 +39,6 @@ Do this before starting the sites, because it creates the network they join. To 
 
    Add `import log example` for an access log in `logs/example.caddylog`.
 
-4. Load it. If there is a mistake in it, Caddy says so and the other sites keep running:
-
-   ```sh
-   docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
-   ```
+4. `./reload`. If there is a mistake in the file, Caddy says so and the other sites keep running.
 
 To remove a site, delete its file and do step 4 again.
