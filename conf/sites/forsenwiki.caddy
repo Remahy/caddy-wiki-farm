@@ -1,5 +1,5 @@
 www.forsen.wiki {
-	redir https://forsen.wiki{uri}
+	redir https://forsen.wiki{uri} permanent
 }
 
 forsen.wiki {
